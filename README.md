@@ -179,7 +179,7 @@ tail of the VM serial console is printed.
   `ALLOW_PKGBASE_INSTALLWORLD`, otherwise `installkernel` refuses to run. As a
   result the package database no longer matches the kernel in the VM, so do not
   run `pkg upgrade` for base packages there (installing other packages is fine).
-* The VM has outbound network access; `git-lite` is installed with `pkg`.
+* The VM has outbound network access; `git` is installed with `pkg`.
 
 ## Local use
 

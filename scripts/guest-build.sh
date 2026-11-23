@@ -28,7 +28,7 @@ fi
 
 echo "==> installing git"
 if ! command -v git >/dev/null 2>&1; then
-    env ASSUME_ALWAYS_YES=yes pkg install -y git-lite
+    env ASSUME_ALWAYS_YES=yes pkg install -y git
 fi
 
 echo "==> fetching ${SRC_REPO} ${SRC_BRANCH:-<default branch>} into ${SRC_DIR}"
