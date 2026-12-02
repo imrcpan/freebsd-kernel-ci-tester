@@ -29,12 +29,12 @@ jobs:
             kldload if_tuntap && echo ok
 ```
 
-By default (`skip-world: true`) the world is **not** built. The action reads
-`sys/conf/newvers.sh` of the source tree, boots the latest official prebuilt
-snapshot of that branch (`main` is 16.0-CURRENT, `stable/14` is 14.5-STABLE,
-`releng/14.4` is the 14.4 release), builds only the kernel from your tree on
-the spot and installs it. Detection looks at the content of the tree, not at
-the branch name, so a fork's `dev` branch based on `main` gets 16.0-CURRENT.
+By default (`skip-world: true`) the world is **not** built. The action boots
+the newest official prebuilt snapshot published on
+`download.freebsd.org/snapshots/VM-IMAGES/` (currently `15.2-STABLE`), builds
+only the kernel from your tree on the spot and installs it. The source tree is
+not inspected: whatever branch or fork it is, the newest published world is
+used.
 
 Set `skip-world: 'false'` to build and install the world as well (stock
 release image as build host, `buildworld buildkernel`, `installkernel
@@ -119,8 +119,8 @@ The VM clones anonymously, so private source repositories are not supported.
 | --- | --- | --- |
 | `src-repo` | | git URL of the source tree; empty = build nothing (use with `image`) |
 | `src-branch` | remote HEAD | branch, tag or commit to build |
-| `skip-world` | `true` | do not build the world; use the latest official prebuilt snapshot of the tree's branch |
-| `release` | detected | base image: a release (`14.4`) or snapshot branch (`16.0-CURRENT`, `15.1-STABLE`); 14.4 if `skip-world` is false |
+| `skip-world` | `true` | do not build the world; boot the newest official snapshot |
+| `release` | newest snapshot | base image: a release (`14.4`) or snapshot branch (`15.2-STABLE`); 14.4 if `skip-world` is false |
 | `kernconf` | `GENERIC` | kernel configuration |
 | `build-cmd` | `make -j<cpus> buildkernel KERNCONF=<kernconf>` (`buildworld` first if `skip-world` is false) | run in the source tree (`/usr/src`) |
 | `install-cmd` | `make installkernel KERNCONF=$KERNCONF` (plus `installworld` and `etcupdate` if `skip-world` is false) | `none` skips installing |
@@ -170,8 +170,8 @@ tail of the VM serial console is printed.
 * Linux x86_64 runner with apt (`ubuntu-latest`). KVM is used when
   available; without it QEMU falls back to TCG, which is far too slow for
   a full build.
-* The source tree must be a full FreeBSD tree (`sys/conf/newvers.sh` is read to
-  pick the base image) and buildable on that base. Override with `release`.
+* The source tree must be a full FreeBSD tree and buildable on the base image.
+  Override with `release`.
 * The source git server must support shallow fetch; a fetch by commit id works
   on GitHub. A blobless filter is used when the server offers it.
 * Snapshot images (used by `skip-world`) are installed from pkgbase packages.
@@ -186,7 +186,7 @@ tail of the VM serial console is printed.
 ```sh
 export SKIP_WORLD=true SRC_REPO=https://github.com/freebsd/freebsd-src.git SRC_BRANCH=main
 ./scripts/setup-host.sh
-./scripts/boot-vm.sh          # picks the base image from the source tree
+./scripts/boot-vm.sh          # boots the newest official snapshot
 RUN_CMD='uname -a' ./scripts/run.sh
 ./scripts/cleanup.sh
 ```

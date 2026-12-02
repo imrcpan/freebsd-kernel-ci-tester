@@ -12,11 +12,11 @@ inputs:
     required: false
     default: ''
   skip-world:
-    description: 'Do not build the world: boot the latest official prebuilt snapshot of the source tree branch (16.0-CURRENT for main, 14.5-STABLE for stable/14, ...) and build and install only the kernel on top of it. Set to false to build and install the world as well.'
+    description: 'Do not build the world: boot the newest official prebuilt snapshot published on download.freebsd.org (e.g. 15.2-STABLE) and build and install only the kernel on top of it. Set to false to build and install the world as well.'
     required: false
     default: 'true'
   release:
-    description: 'Official FreeBSD amd64 image used as the build host VM: a release such as 14.4, or a snapshot branch such as 16.0-CURRENT or 15.1-STABLE. Default: detected from the source tree when skip-world is true, otherwise 14.4.'
+    description: 'Official FreeBSD amd64 image used as the build host VM: a release such as 14.4, or a snapshot branch such as 15.2-STABLE. Default: the newest snapshot on download.freebsd.org when skip-world is true, otherwise 14.4.'
     required: false
     default: ''
   kernconf:

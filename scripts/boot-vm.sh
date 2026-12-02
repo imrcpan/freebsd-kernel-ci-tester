@@ -3,8 +3,8 @@
 #
 # Environment:
 #   FBSD_RELEASE  base image: a release (14.4) or a snapshot branch
-#                 (16.0-CURRENT, 15.1-STABLE). Empty: with SKIP_WORLD=true it is
-#                 detected from SRC_REPO/SRC_BRANCH, otherwise 14.4.
+#                 (15.2-STABLE). Empty: with SKIP_WORLD=true it is the newest
+#                 snapshot published on download.freebsd.org, otherwise 14.4.
 #   SKIP_WORLD    "true": the base image's prebuilt world is used as is
 #   FBSD_MEM      guest memory in MB (default 6144)
 #   FBSD_CPU      guest cpu count (default: host cpu count)
@@ -16,9 +16,9 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$here/lib.sh"
 
 release="${FBSD_RELEASE:-}"
-if [ -z "$release" ] && [ "${SKIP_WORLD:-false}" = true ] && [ -n "${SRC_REPO:-}" ] && [ -z "${FBSD_IMAGE:-}" ]; then
-  release="$(detect_base_release "$SRC_REPO" "${SRC_BRANCH:-HEAD}")"
-  log "source tree is $release, using the latest prebuilt world of that branch"
+if [ -z "$release" ] && [ "${SKIP_WORLD:-false}" = true ] && [ -z "${FBSD_IMAGE:-}" ]; then
+  release="$(detect_base_release)"
+  log "using the newest official snapshot: $release"
 fi
 release="${release:-14.4}"
 mem="${FBSD_MEM:-6144}"
